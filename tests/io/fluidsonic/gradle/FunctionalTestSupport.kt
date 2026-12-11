@@ -14,11 +14,8 @@ internal fun createFunctionalTestDirectory(): File {
 	return directory
 }
 
-internal fun runGradle(
-	projectDirectory: File,
-	vararg arguments: String,
-	environment: Map<String, String> = System.getenv(),
-): BuildResult = gradleRunner(projectDirectory, *arguments, environment = environment).build()
+internal fun runGradle(projectDirectory: File, vararg arguments: String, environment: Map<String, String> = System.getenv()): BuildResult =
+	gradleRunner(projectDirectory, *arguments, environment = environment).build()
 
 internal fun runGradleAndFail(projectDirectory: File, vararg arguments: String): BuildResult = gradleRunner(projectDirectory, *arguments).buildAndFail()
 
@@ -27,22 +24,18 @@ internal fun runGradleAndFail(projectDirectory: File, vararg arguments: String):
  * `GITHUB_PACKAGES_AUTH_TOKEN` to the outer build, and a nested build inheriting it gets the plugin's credentialed
  * `github` repository on top of whatever the test sets up.
  */
-internal fun gradleRunner(
-	projectDirectory: File,
-	vararg arguments: String,
-	environment: Map<String, String> = System.getenv(),
-): GradleRunner = GradleRunner.create()
-	.withProjectDir(projectDirectory)
-	.withPluginClasspath()
-	.withArguments(*arguments)
-	// TestKit's in-process debug mode (`-Dorg.gradle.testkit.debug=true`) rejects a custom environment.
-	.let { runner -> if (runner.isDebug) runner else runner.withEnvironment(nestedBuildEnvironment(environment)) }
-	.let { runner -> testKitDirectory?.let(runner::withTestKitDir) ?: runner }
+internal fun gradleRunner(projectDirectory: File, vararg arguments: String, environment: Map<String, String> = System.getenv()): GradleRunner =
+	GradleRunner.create()
+		.withProjectDir(projectDirectory)
+		.withPluginClasspath()
+		.withArguments(*arguments)
+		// TestKit's in-process debug mode (`-Dorg.gradle.testkit.debug=true`) rejects a custom environment.
+		.let { runner -> if (runner.isDebug) runner else runner.withEnvironment(nestedBuildEnvironment(environment)) }
+		.let { runner -> testKitDirectory?.let(runner::withTestKitDir) ?: runner }
 
-private fun nestedBuildEnvironment(environment: Map<String, String>): Map<String, String> =
-	environment.filterKeys { name ->
-		name !in PUBLISHING_ENVIRONMENT_VARIABLES && PUBLISHING_ENVIRONMENT_VARIABLES.none { name == "ORG_GRADLE_PROJECT_$it" }
-	}
+private fun nestedBuildEnvironment(environment: Map<String, String>): Map<String, String> = environment.filterKeys { name ->
+	name !in PUBLISHING_ENVIRONMENT_VARIABLES && PUBLISHING_ENVIRONMENT_VARIABLES.none { name == "ORG_GRADLE_PROJECT_$it" }
+}
 
 /** The environment variables the plugin reads to configure publishing (`PublishingConfigurator`, `LibraryConfigurator`). */
 private val PUBLISHING_ENVIRONMENT_VARIABLES = setOf("GITHUB_PACKAGES_AUTH_TOKEN", "SONATYPE_PASSWORD", "SONATYPE_USERNAME")
