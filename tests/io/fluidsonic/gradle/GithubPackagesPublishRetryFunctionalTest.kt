@@ -170,8 +170,15 @@ class GithubPackagesPublishRetryFunctionalTest {
 				githubRepository = GithubRepository.RegisteredByTestWithoutCredentials,
 			)
 
+			// CI sets the token for the outer build. The runner must strip it from the nested build, or the plugin registers its
+			// own `github` repository next to the test's and the build fails. Passing it here makes that hold off CI too.
+			val environment = System.getenv() + mapOf(
+				"GITHUB_PACKAGES_AUTH_TOKEN" to "dummy",
+				"ORG_GRADLE_PROJECT_GITHUB_PACKAGES_AUTH_TOKEN" to "dummy",
+			)
+
 			// Not a dry run: the wrapper action is stored, reloaded from the cache on the second run, and executed both times.
-			val firstRun = runGradle(projectDirectory, GITHUB_PUBLISH_TASK, "--configuration-cache")
+			val firstRun = runGradle(projectDirectory, GITHUB_PUBLISH_TASK, "--configuration-cache", environment = environment)
 
 			assertTrue(
 				actual = firstRun.output.contains("Configuration cache entry stored"),
@@ -187,7 +194,7 @@ class GithubPackagesPublishRetryFunctionalTest {
 				message = "expected the wrapper to retry once under the configuration cache but got:\n${firstRun.output}",
 			)
 
-			val secondRun = runGradle(projectDirectory, GITHUB_PUBLISH_TASK, "--configuration-cache")
+			val secondRun = runGradle(projectDirectory, GITHUB_PUBLISH_TASK, "--configuration-cache", environment = environment)
 
 			assertTrue(
 				actual = secondRun.output.contains("Reusing configuration cache"),
