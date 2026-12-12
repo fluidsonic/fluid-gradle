@@ -12,7 +12,7 @@
 	"sandbox": {
 		"allowUnsandboxedCommands": false,
 		"autoAllowBashIfSandboxed": true,
-		"enabled": true,
+		"enabled": false,
 		"excludedCommands": [
 			"adb:*",
 			"bq:*",
