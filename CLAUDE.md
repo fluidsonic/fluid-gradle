@@ -7,7 +7,7 @@
 - Gate: `./gradlew check` (runs `test`, `ktlintCheck`, and `detekt`)
 - Verifying gate: `./gradlew clean build --no-build-cache --rerun-tasks` — the build cache and up-to-date checks make a plain `build` a no-op that verifies nothing
 - Dependency check: `./gradlew dependencyUpdates`
-- Publish a release: `scripts/publish.sh --version <x.y.z> --github-token-file <file> --sonatype-username <name> --sonatype-password-file <file>` (`--step check` only verifies preconditions; header documents the rest)
+- Publish a release: `scripts/publish.sh --version <x.y.z> --github-token-file <file> --sonatype-username <name> --sonatype-password-file <file>` — checks preconditions, publishes to GitHub Packages, then uploads, validates and releases to Maven Central (`--step check|github|sonatype` runs one part; `--step release --deployment-id <id>` releases a closed deployment; header documents the rest)
 
 ## Source layout
 
