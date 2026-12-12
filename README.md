@@ -14,7 +14,7 @@ In your root `build.gradle.kts`:
 
 ```kotlin
 plugins {
-    id("io.fluidsonic.gradle") version "4.2.0"
+    id("io.fluidsonic.gradle") version "4.3.0"
 }
 ```
 

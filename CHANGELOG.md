@@ -1,12 +1,13 @@
 # Changelog
 
-## [Unreleased]
+## [4.3.0] - 2026-12-12
 
 ### Changed
 - Kotlin updated to 2.5.0 (KSP to 2.3.15)
 - Gradle wrapper updated to 9.9.4; consuming libraries default to the same wrapper version
 - Dokka updated to 2.3.1, Gradle Versions plugin to 0.67.0, ktlint-gradle to 15.0.1, detekt to 2.0.0-alpha.8
 - GitHub Actions updated (`gradle/actions` v6.5.0, `actions/setup-java` v6.3.0)
+- Releases are published with `scripts/publish.sh`, which checks the preconditions first and reads the credentials from files
 
 ## [4.2.0] - 2026-09-18
 
