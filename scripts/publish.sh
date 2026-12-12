@@ -107,7 +107,7 @@ if [[ "$step" == "all" || "$step" == "sonatype" || "$step" == "check" ]]; then
 	[[ -n "$nexus_url" ]] || fail "could not read sonatypeNexusUrl from buildSrc"
 	# The same staging-profile lookup the nexus plugin makes. The credentials go to curl on stdin, never as arguments.
 	sonatype_status="$(printf 'user = "%s"\n' "$(curl_config_quote "$sonatype_username:$sonatype_password")" |
-		curl -sS -K - -o /dev/null -w '%{http_code}' "${nexus_url}staging/profile_evaluate?t=maven2&g=io.fluidsonic.gradle&a=fluid-gradle&v=$version")"
+		curl -sS -K - -H 'Accept: application/json' -o /dev/null -w '%{http_code}' "${nexus_url}staging/profile_evaluate?t=maven2&g=io.fluidsonic.gradle&a=fluid-gradle&v=$version")"
 	[[ "$sonatype_status" == "200" ]] || fail "Sonatype endpoint ${nexus_url} answered $sonatype_status to the credentials"
 fi
 
