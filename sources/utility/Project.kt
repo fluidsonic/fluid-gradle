@@ -57,4 +57,5 @@ internal fun Project.useMavenCentralRepository() {
 public fun Project.wrapper(configuration: Wrapper.() -> Unit): DomainObjectCollection<Wrapper> = tasks.withType(configuration)
 
 /** Returns `true` if the given [version] string looks like a pre-release (alpha, beta, RC, etc.). */
-public fun isUnstableVersion(version: String): Boolean = Regex("\\b(alpha|beta|dev|eap|m|rc|snapshot)\\d*\\b", RegexOption.IGNORE_CASE).containsMatchIn(version)
+public fun isUnstableVersion(version: String): Boolean =
+	Regex("""\b(alpha|beta|dev|eap|m|rc|snapshot)\d*\b""", RegexOption.IGNORE_CASE).containsMatchIn(version)

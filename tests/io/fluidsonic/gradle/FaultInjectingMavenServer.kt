@@ -82,7 +82,7 @@ internal class FaultInjectingMavenServer(private val faultPredicate: (path: Stri
 		val lastUpdated = latest.timestamp.replace(".", "")
 
 		return buildString {
-			appendLine("<?xml version=\"1.0\" encoding=\"UTF-8\"?>")
+			appendLine("""<?xml version="1.0" encoding="UTF-8"?>""")
 			appendLine("<metadata modelVersion=\"1.1.0\">")
 			appendLine("  <groupId>$groupId</groupId>")
 			appendLine("  <artifactId>$artifactId</artifactId>")
@@ -164,7 +164,7 @@ internal class FaultInjectingMavenServer(private val faultPredicate: (path: Stri
 
 	private fun parseArtifact(fileName: String, artifactId: String): StoredArtifact? {
 		val isChecksumOrMetadata = CHECKSUM_EXTENSIONS.any { fileName.endsWith(it) } || fileName.startsWith("maven-metadata.xml")
-		val regex = Regex("^${Regex.escape(artifactId)}-(.+?)-(\\d{8}\\.\\d{6})-(\\d+)(?:-([^.]+))?\\.(.+)$")
+		val regex = Regex("""^${Regex.escape(artifactId)}-(.+?)-(\d{8}\.\d{6})-(\d+)(?:-([^.]+))?\.(.+)$""")
 		val match = fileName.takeUnless { isChecksumOrMetadata }?.let { regex.matchEntire(it) } ?: return null
 
 		return StoredArtifact(

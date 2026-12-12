@@ -4,5 +4,5 @@ package io.fluidsonic.gradle
 internal object Versions {
 
 	const val junit = "6.1.3"
-	const val gradle = "9.7.1"
+	const val gradle = "9.9.4"
 }

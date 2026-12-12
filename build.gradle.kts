@@ -105,7 +105,7 @@ tasks.withType<Test> {
 
 tasks.withType<Wrapper> {
 	distributionType = Wrapper.DistributionType.ALL
-	gradleVersion = "9.7.1"
+	gradleVersion = "9.9.4"
 
 	// Fetch and pin the distribution checksum at execution time so a Gradle version bump does not require passing
 	// `--gradle-distribution-sha256-sum` by hand. Logged at lifecycle level for cross-checking against

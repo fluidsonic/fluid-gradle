@@ -8,4 +8,4 @@ This is on by default for every target (the flag `enforcesSameVersionForAllKotli
 
 This forcing is also why a Kotlin Gradle plugin CVE fix must land as a version bump here promptly: per the commit that bumped to 2.4.20 (fixing CVE-2026-53914 / GHSA-r937-wjx7-w2jp in the Kotlin Gradle plugin), every consumer's build inherits whatever Kotlin version this plugin bundles, patched or not.
 
-Kotlin version: 2.4.20 (as of 2026-09, `gradle/libs.versions.toml`).
+Kotlin version: 2.5.0 (as of 2026-12, `gradle/libs.versions.toml`).

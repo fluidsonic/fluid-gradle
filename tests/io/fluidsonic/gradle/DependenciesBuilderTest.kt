@@ -4,6 +4,9 @@ import org.gradle.api.Project
 import org.gradle.api.artifacts.Dependency
 import org.gradle.api.artifacts.ExternalModuleDependency
 import org.gradle.api.artifacts.ProjectDependency
+import org.gradle.api.file.Directory
+import org.gradle.api.provider.Provider
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.plugin.KotlinDependencyHandler
 import java.io.File
 import kotlin.test.Test
@@ -114,7 +117,8 @@ class DependenciesBuilderTest {
 	 * the correct configuration bucket rather than merely counting how many configuration lambdas were stored. Only the
 	 * members reachable from these tests are implemented; every other member fails loudly if unexpectedly touched.
 	 */
-	@Suppress("DEPRECATION")
+	@OptIn(ExperimentalKotlinGradlePluginApi::class)
+	@Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
 	private class RecordingKotlinDependencyHandler : KotlinDependencyHandler {
 
 		val additions: MutableList<Addition> = mutableListOf()
@@ -173,6 +177,28 @@ class DependenciesBuilderTest {
 		override fun optionalNpm(directory: File): Dependency = throw UnsupportedOperationException("not exercised by these tests")
 
 		override fun peerNpm(name: String, version: String): Dependency = throw UnsupportedOperationException("not exercised by these tests")
+
+		override fun npm(name: String, version: Provider<String>): Unit = throw UnsupportedOperationException("not exercised by these tests")
+
+		override fun npmDev(name: String, version: String): Unit = throw UnsupportedOperationException("not exercised by these tests")
+
+		override fun npmDev(name: String, version: Provider<String>): Unit = throw UnsupportedOperationException("not exercised by these tests")
+
+		override fun npmDev(name: String, directory: File): Unit = throw UnsupportedOperationException("not exercised by these tests")
+
+		override fun npmDevDirectory(name: String, directory: Provider<Directory>): Unit = throw UnsupportedOperationException("not exercised by these tests")
+
+		override fun npmOptional(name: String, version: String): Unit = throw UnsupportedOperationException("not exercised by these tests")
+
+		override fun npmOptional(name: String, version: Provider<String>): Unit = throw UnsupportedOperationException("not exercised by these tests")
+
+		override fun npmOptional(name: String, directory: File): Unit = throw UnsupportedOperationException("not exercised by these tests")
+
+		override fun npmOptionalDirectory(name: String, directory: Provider<Directory>): Unit = throw UnsupportedOperationException("not exercised by these tests")
+
+		override fun npmPeer(name: String, version: String): Unit = throw UnsupportedOperationException("not exercised by these tests")
+
+		override fun npmPeer(name: String, version: Provider<String>): Unit = throw UnsupportedOperationException("not exercised by these tests")
 
 		override fun implementation(dependencyNotation: String, configure: ExternalModuleDependency.() -> Unit): ExternalModuleDependency =
 			throw UnsupportedOperationException("not exercised by these tests")

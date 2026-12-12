@@ -85,7 +85,7 @@ fluidLibraryModule(description = "…") {
 
 Root-level options are available inside `fluidLibrary(…) { … }`:
 
-- `gradleVersion("9.7.1")` — sets the Gradle wrapper version.
+- `gradleVersion("9.9.4")` — sets the Gradle wrapper version.
 - `dependencyUpdatesIncludeUnstableVersions()` — includes pre-release versions when checking for updates.
 
 

@@ -10,4 +10,4 @@ The load-bearing, non-obvious fact: Gradle always configures the root project be
 
 Verification trap: Dokka's "Couldn't resolve link" warnings come from per-module analysis (the module's compile classpath), not from aggregation. Counting those warnings does **not** confirm this feature — verify via the aggregated HTML (all modules present, cross-module hyperlinks work). The aggregating task is `dokkaGeneratePublicationHtml` (also consumed by the javadoc jar; see `publishing.md`).
 
-version: 2.2.0 (as of 2026-07, `gradle/libs.versions.toml`)
+dokka version: 2.3.1 (as of 2026-12, `gradle/libs.versions.toml`)

@@ -406,7 +406,7 @@ class LibraryModuleConfiguratorFunctionalTest {
 			appendLine()
 			appendLine("\t@Test")
 			appendLine("\tfun passing$index() {")
-			appendLine("\t\tprintln(\"$FIXTURE_STANDARD_OUTPUT_MARKER $index\")")
+			appendLine("\t\t" + """println("$FIXTURE_STANDARD_OUTPUT_MARKER $index")""")
 			appendLine("\t\tassertEquals(actual = $index + 1, expected = ${index + 1})")
 			appendLine("\t}")
 		}
@@ -415,7 +415,7 @@ class LibraryModuleConfiguratorFunctionalTest {
 			appendLine()
 			appendLine("\t@Test")
 			appendLine("\tfun failing() {")
-			appendLine("\t\tassertEquals(actual = $FAILING_ACTUAL_VALUE, expected = $FAILING_EXPECTED_VALUE, message = \"$FAILING_ASSERTION_MESSAGE\")")
+			appendLine("\t\t" + """assertEquals(actual = $FAILING_ACTUAL_VALUE, expected = $FAILING_EXPECTED_VALUE, message = "$FAILING_ASSERTION_MESSAGE")""")
 			appendLine("\t}")
 		}
 

@@ -374,7 +374,7 @@ class GithubPackagesPublishRetryFunctionalTest {
 		val VALUE_REGEX = Regex("<value>(.*?)</value>")
 
 		/** Matches a stored path of a timestamped snapshot artifact of the given build number. */
-		fun buildNumberRegex(buildNumber: Int) = Regex("-\\d{8}\\.\\d{6}-$buildNumber[.-]")
+		fun buildNumberRegex(buildNumber: Int) = Regex("""-\d{8}\.\d{6}-$buildNumber[.-]""")
 
 		fun isSourcesJar(path: String) = path.endsWith("-sources.jar")
 	}
